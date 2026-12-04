@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>hiclass_mgpt user and developer manual</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#1e293b;background:#f8fafc;line-height:1.6}body{max-width:1000px;margin:2rem auto;padding:2rem 3rem;background:white;border:1px solid #e2e8f0}h1,h2,h3{color:#163b57;line-height:1.25}h1{font-size:2.3rem}h2{border-bottom:1px solid #d9e2eb;padding-top:1rem}a{color:#126184}pre{padding:1rem;background:#f1f5f9;border-left:3px solid #16869d;overflow-x:auto;font-size:.87rem}code{font-size:.92em}table{border-collapse:collapse;width:100%;margin:1.3rem 0;font-size:.92rem}th,td{border:1px solid #cbd5e1;padding:.6rem .8rem;text-align:left;vertical-align:top}th{background:#e8f0f5}#TOC{padding:1rem 1.5rem;background:#f1f5f9}img{max-width:100%}@media(max-width:700px){body{padding:1rem;margin:0}}@media print{body{border:0;padding:0}pre,table{font-size:8pt}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">hiclass_mgpt user and developer manual</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#hiclass_mgpt-user-and-developer-manual">hiclass_mgpt user and developer manual</a>
+<ul>
+<li><a href="#reading-this-manual">Reading this manual</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#verify-the-local-import">Verify the local import</a></li>
+<li><a href="#compute-linear-power-and-fkpt-multipoles">Compute linear power and fkPT multipoles</a></li>
+<li><a href="#redshift-and-normalization">Redshift and normalization</a></li>
+<li><a href="#gravity-models-and-configuration-space-observables">Gravity models and configuration-space observables</a></li>
+<li><a href="#notebooks">Notebooks</a></li>
+<li><a href="#command-line-and-c-builds">Command-line and C++ builds</a></li>
+<li><a href="#migration-and-validation">Migration and validation</a></li>
+<li><a href="#attribution-and-support">Attribution and support</a></li>
+<li><a href="#architecture-and-interfaces">Architecture and interfaces</a>
+<ul>
+<li><a href="#module-order">Module order</a></li>
+<li><a href="#computation-levels-and-object-lifetime">Computation levels and object lifetime</a></li>
+</ul></li>
+<li><a href="#parameter-and-unit-reference">Parameter and unit reference</a>
+<ul>
+<li><a href="#epoch-grids-and-normalization">Epoch, grids and normalization</a></li>
+<li><a href="#model-and-tracer-choices">Model and tracer choices</a></li>
+<li><a href="#symmetron-and-clptgsm">Symmetron and CLPT/GSM</a></li>
+</ul></li>
+<li><a href="#additional-executable-examples">Additional executable examples</a>
+<ul>
+<li><a href="#native-hi_class-without-mgpt">Native hi_class without MGPT</a></li>
+<li><a href="#redshift-evolution-with-matched-cosmology">Redshift evolution with matched cosmology</a></li>
+<li><a href="#configuration-space-tables">Configuration-space tables</a></li>
+</ul></li>
+<li><a href="#accuracy-diagnostics-and-troubleshooting">Accuracy, diagnostics and troubleshooting</a></li>
+<li><a href="#maintaining-and-redistributing-this-package">Maintaining and redistributing this package</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="hiclass_mgpt-user-and-developer-manual">hiclass_mgpt user and developer manual</h1>
+<p><strong>hi_class 3.4.0.1 / CLASS 3.4.0 with MGPT, fkPT, Symmetron, and CLPT/GSM.</strong></p>
+<p>This package combines the hi_class linear cosmology solver with modified-gravity perturbation theory and configuration-space observables. Python imports remain <code>from classy import Class</code>; <code>HiClass</code> is an alias. The engine was migrated from CLASS 2.7.2 using <code>hi_class_public_2026-12-04.tar.gz</code>. <a href="../../../UPSTREAM_VERSION.json">UPSTREAM_VERSION.json</a> records the archive checksum.</p>
+<p>This is a modified distribution. Credit for hi_class belongs to Miguel Zumalacarregui, Emilio Bellini, Ignacy Sawicki and their collaborators; credit for CLASS belongs to Julien Lesgourgues, Thomas Tram and the CLASS contributors. Please cite the <a href="https://doi.org/10.1088/1475-7516/2024/03/049">fkPT paper</a>, both hi_class papers (<a href="https://arxiv.org/abs/1605.06102">2017</a>, <a href="https://arxiv.org/abs/1909.01828">2020</a>), and <a href="https://arxiv.org/abs/1104.2933">CLASS II</a>, together with references relevant to specific models. <a href="../../../references/hiclass_mgpt.bib">BibTeX entries</a> are included.</p>
+<h2 id="reading-this-manual">Reading this manual</h2>
+<ul>
+<li><a href="../../../doc/manual/USER_GUIDE.md">User and developer manual</a></li>
+<li><a href="../../../doc/manual/CLASS_MANUAL.pdf">PDF manual</a> and <a href="../../../doc/manual/html/index.html">HTML manual</a></li>
+<li><a href="../../../python/README">Python installation and import guide</a></li>
+<li><a href="../../../mgpt/clpt/README.md">CLPT/GSM parameters and conventions</a></li>
+<li><a href="../../../doc/README">Documentation build instructions</a></li>
+</ul>
+<h2 id="install">Install</h2>
+<p>Requirements: Python 3.9 or newer, GNU Make, a C compiler and a C++11 compiler. The build uses setuptools, wheel, Cython and NumPy; runtime dependencies are NumPy and SciPy. OpenBLAS and an external fkPT2 installation are not required.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rodriguezmeza/hiclass_mgpt.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> hiclass_mgpt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">--upgrade</span> pip</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">--editable</span> .</span></code></pre></div>
+<p>On macOS, select Apple Clang explicitly if needed:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">CC</span><span class="op">=</span>clang <span class="va">CXX</span><span class="op">=</span>clang++ <span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">--editable</span> .</span></code></pre></div>
+<p>The default parallel backend uses pthreads. <code>OMP_NUM_THREADS=1</code> also limits the native C++ worker pool. Optional OpenMP regions require matching compilers and flags, for example <code>CC=gcc-15 CXX=g++-15 CLASS_OMP_FLAGS=-fopenmp</code> on the pip command. Compiler names depend on the local installation.</p>
+<p>For an offline build, first install setuptools &gt;=64, wheel, Cython &gt;=3, NumPy &gt;=1.23 and SciPy &gt;=1.8, then add <code>--no-build-isolation --no-deps</code> to pip. Wheels carry the BBN, HyRec and other runtime tables in <code>_classy_data</code> and run outside the checkout. The <code>classy</code> distribution name is shared with other CLASS builds; use a dedicated environment for this package.</p>
+<h2 id="verify-the-local-import">Verify the local import</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">&#39;import classy; print(classy.__version__); print(classy.__file__)&#39;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> check-classy PYTHON=python</span></code></pre></div>
+<p>The version is <code>3.4.0.1</code>. An editable import should resolve inside this checkout's <code>python/</code> directory. After editing C, Cython or headers, run <code>make rebuild-classy PYTHON=python</code>, then <strong>restart Python or the notebook kernel</strong>. Compiled extensions do not reload into an existing session.</p>
+<p>An ignored <code>Makefile.local</code> may hold workstation settings such as <code>CC</code>, <code>CXX</code>, <code>PYTHON</code>, and <code>CLASS_PIP_FLAGS</code>. It is excluded from source distributions. Command-line Make assignments override those settings.</p>
+<h2 id="compute-linear-power-and-fkpt-multipoles">Compute linear power and fkPT multipoles</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> classy <span class="im">import</span> Class</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>cosmo <span class="op">=</span> Class()</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>cosmo.<span class="bu">set</span>({</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;h&quot;</span>: <span class="fl">0.67</span>, <span class="st">&quot;omega_b&quot;</span>: <span class="fl">0.02237</span>, <span class="st">&quot;omega_cdm&quot;</span>: <span class="fl">0.12</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;A_s&quot;</span>: <span class="fl">2.1e-9</span>, <span class="st">&quot;n_s&quot;</span>: <span class="fl">0.965</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;output&quot;</span>: <span class="st">&quot;mPk&quot;</span>, <span class="st">&quot;P_k_max_h/Mpc&quot;</span>: <span class="fl">2.0</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;z_pk&quot;</span>: <span class="fl">0.5</span>, <span class="st">&quot;zout&quot;</span>: <span class="fl">0.5</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;non_linear_mgpt&quot;</span>: <span class="st">&quot;mgpt&quot;</span>, <span class="st">&quot;non_linear_mgpt_type&quot;</span>: <span class="st">&quot;fkPT&quot;</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;mgModel&quot;</span>: <span class="st">&quot;HS&quot;</span>, <span class="st">&quot;logfR0&quot;</span>: <span class="op">-</span><span class="fl">5.0</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;kmin&quot;</span>: <span class="fl">0.005</span>, <span class="st">&quot;kmax&quot;</span>: <span class="fl">0.2</span>, <span class="st">&quot;Nk&quot;</span>: <span class="dv">40</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    cosmo.compute([<span class="st">&quot;mgpt&quot;</span>])</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> cosmo.h()</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    k_h <span class="op">=</span> np.geomspace(<span class="fl">0.005</span>, <span class="fl">0.2</span>, <span class="dv">40</span>)  <span class="co"># h/Mpc</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    p_linear_h <span class="op">=</span> np.array([</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        cosmo.pk_mgpt(h<span class="op">*</span>k, <span class="fl">0.5</span>)<span class="op">*</span>h<span class="op">**</span><span class="dv">3</span> <span class="cf">for</span> k <span class="kw">in</span> k_h</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    ])  <span class="co"># (Mpc/h)^3</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    multipoles_h <span class="op">=</span> np.array([</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        cosmo.mgpt_fkpt_rsd_functions(k) <span class="cf">for</span> k <span class="kw">in</span> k_h</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    ])  <span class="co"># columns: k, P0, P2, P4; native h units</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    cosmo.struct_cleanup()</span></code></pre></div>
+<p>Use <code>mgModel="LCDM"</code> for the GR baseline. Hu-Sawicki F5 and F6 correspond to <code>mgModel="HS"</code> with <code>logfR0=-5</code> and <code>-6</code>, respectively; the default <code>nHS</code> is 1. Specify either <code>fR0</code> (its magnitude) or <code>logfR0</code>, never both. Hold primordial amplitude, background parameters and tracer settings fixed when forming ratios.</p>
+<p><code>pk_mgpt(k,z)</code> is the <strong>linear</strong> modified-gravity matter spectrum, with k in 1/Mpc and P in Mpc^3. <code>mgpt_fkpt_rsd_functions(k)</code> returns tracer multipoles with k in h/Mpc and P in (Mpc/h)^3. These depend on bias and EFT parameters and differ from linear matter power. Use <code>pk_lin</code> for the underlying hi_class linear spectrum; <code>pk</code> follows the native nonlinear setting.</p>
+<h2 id="redshift-and-normalization">Redshift and normalization</h2>
+<p>MGPT computes one epoch per instance. Set <code>zout</code> explicitly; otherwise the first entry of <code>z_pk</code> is used. A query at another redshift raises an exception. Compute a fresh model, or change <code>zout</code> and recompute, for each epoch. hi_class can still store its native linear spectra at several redshifts in the same run.</p>
+<p>The hi_class input spectrum is taken at <code>zout</code> and receives one MG/GR growth conversion at that epoch. <code>rescalePS</code> does not apply another growth factor to this internally generated spectrum. For external <strong>GR</strong> power in <code>fnamePS</code>, <code>rescalePS=1</code> means input normalized at z=0; <code>rescalePS=0</code> means input already at <code>zout</code>. External files use k in h/Mpc and P in (Mpc/h)^3.</p>
+<h2 id="gravity-models-and-configuration-space-observables">Gravity models and configuration-space observables</h2>
+<p>MGPT supports LCDM, Hu-Sawicki, DGP, USER, Symmetron and SymmetronFull selections within its implemented flat matter-plus-Lambda background. Native hi_class Horndeski backgrounds use <code>gravity_model</code> and require <code>non_linear_mgpt="none"</code>. The native model presets set this switch explicitly. <code>mgModel</code> and <code>gravity_model</code> select independent calculations.</p>
+<p>Symmetron settings are <code>beta0</code>, <code>m0</code> in h/Mpc, and <code>a_ssb</code>; defaults are 1, 1 and 0.5. <code>Symmetron</code> uses a fast kernel approximation. <code>SymmetronFull</code> evolves the nonlinear kernels; <code>screening=0</code> removes its nonlinear scalar interactions while retaining modified linear growth. Both support the separate CLPT/GSM addons.</p>
+<p>Set <code>clpt=true</code> for real-space correlations or <code>gsm=true</code> for CLPT plus Gaussian streaming. <code>non_linear_mgpt_type=GSM</code> selects configuration-space calculations without the fkPT Fourier loops. Python exposes independent copies through <code>cosmo.clpt</code>, <code>cosmo.qfunctions</code>, <code>cosmo.clpt_velocity</code>, <code>cosmo.gsm</code>, and <code>mgpt_column_names(name)</code>. See the <a href="../../../mgpt/clpt/README.md">CLPT/GSM guide</a> for Lagrangian biases, EFT conventions and integration settings.</p>
+<h2 id="notebooks">Notebooks</h2>
+<p>Install <code>jupyterlab</code>, <code>ipykernel</code>, and <code>matplotlib</code> in the same environment as <code>classy</code>, then start <code>python -m jupyterlab</code> from the checkout. Select that environment's kernel and verify the printed extension path.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Notebook</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../../notebooks/local_classy_linear_fkpt_z0p5.ipynb">Linear power and fkPT</a></td>
+<td>LCDM, F5 and F6 at z=0, 0.5 and 1; spectra and ratios.</td>
+</tr>
+<tr class="even">
+<td><a href="../../../notebooks/symmetron_lcdm_comparison_z0p5.ipynb">Symmetron power spectra</a></td>
+<td>LCDM, Symmetron and SymmetronFull at z=0.5.</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../notebooks/clpt_gsm_lcdm_symmetron_comparison_z0p5.ipynb">CLPT/GSM comparison</a></td>
+<td>Correlations, velocities and streaming multipoles at z=0, 0.5 and 1, with convergence checks.</td>
+</tr>
+</tbody>
+</table>
+<p>Embedded outputs were regenerated with the migrated extension. Numerical settings in examples are examples, not a convergence guarantee for every model. The full Symmetron calculation and refined CLPT/GSM profiles take longer.</p>
+<h2 id="command-line-and-c-builds">Command-line and C++ builds</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-j4</span> class</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> output</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./class</span> gravity_models/symmetron.ini</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./class</span> gravity_models/lcdm_clpt_gsm.ini</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> libclass.a</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-C</span> cpp CXX=g++</span></code></pre></div>
+<p>Choose the C++ compiler to match the native library. <code>make class</code> builds the CLI; <code>make all</code> additionally builds the static library and installs editable <code>classy</code>. Native input options are documented in <code>explanatory.ini</code> and <code>hi_class.ini</code>. The CLI numbers roots by default. <code>overwrite_root=yes</code> uses the supplied root followed by an underscore; omit a trailing underscore in that case to avoid a doubled separator.</p>
+<h2 id="migration-and-validation">Migration and validation</h2>
+<p>The 3.4 engine splits matter spectra/nonlinear prescriptions into <code>fourier</code> and angular spectra into <code>harmonic</code>, adds <code>distortions</code>, and moves native scalar gravity into <code>gravity_smg/</code>. Recombination and data tables live in <code>external/</code>. Legacy Python computation levels <code>spectra</code> and <code>nonlinear</code> remain aliases for <code>harmonic</code> and <code>fourier</code>. Native verbosity options are <code>harmonic_verbose</code> and <code>fourier_verbose</code>.</p>
+<p>The previous interpolation overflow, repeated power normalization, and redshift selection errors are covered by regressions. Long numeric lists are supported up to 16383 UTF-8 bytes per value; paths and labels retain their smaller native bounds. New engine and BBN/recombination defaults can change results relative to version 2.7.2.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> test-mgpt test-clpt PYTHON=python</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> test-classy test-hiclass-migration PYTHON=python</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">OMP_NUM_THREADS</span><span class="op">=</span>1 <span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span> <span class="at">--import-mode</span><span class="op">=</span>importlib <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--confcutdir</span><span class="op">=</span>test test/test_weyl_output.py</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> test-mgpt-asan PYTHON=python</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> test-classy-packaging PYTHON=python CLASS_PIP_FLAGS=--no-build-isolation</span></code></pre></div>
+<p>Install <code>pytest</code> to run the Weyl suite. The validation record for the migration is <strong>53 passing tests</strong>, plus AddressSanitizer and source/wheel/editable checks. Reference fixtures compare matter and CMB spectra against an independent build of the supplied release for LCDM and native <code>propto_omega</code>; other tests cover MGPT normalization, epochs, interpolation, Symmetron and CLPT/GSM. AddressSanitizer checks invalid memory access with leak detection disabled for platform compatibility. Keep IEEE NaN/Inf behavior; do not enable <code>-ffast-math</code>.</p>
+<h2 id="attribution-and-support">Attribution and support</h2>
+<p>For integration issues, use this repository's <a href="https://github.com/rodriguezmeza/hiclass_mgpt/issues">issue tracker</a>. The original projects are <a href="https://github.com/miguelzuma/hi_class_public">hi_class</a> and <a href="https://github.com/lesgourg/class_public">CLASS</a>. CLPT/GSM code adapted from fkPT2 retains its <a href="../../../mgpt/clpt/LICENSE.fkpt2">MIT notice</a>; third-party components retain their own notices. Downloaded research papers and unused local dependency copies are not part of the source publication; use the cited public links.</p>
+<h2 id="architecture-and-interfaces">Architecture and interfaces</h2>
+<h3 id="module-order">Module order</h3>
+<p>The command-line driver in <code>main/class.c</code> initializes input, background, thermodynamics, perturbations, primordial spectra, Fourier spectra, transfer, harmonic spectra, lensing, distortions, MGPT, and output, then frees allocations. The wrapper inserts MGPT immediately after Fourier when the requested level requires it. Both orderings provide the native linear spectrum before MGPT and leave native angular spectra under the hi_class modules' control.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>include/</code>, <code>source/</code>, <code>tools/</code></td>
+<td>Native module structures, equations and numerical utilities. Several <code>.c</code> files compile as C++11.</td>
+</tr>
+<tr class="even">
+<td><code>gravity_smg/</code></td>
+<td>Native hi_class gravity models and background/perturbation equations.</td>
+</tr>
+<tr class="odd">
+<td><code>external/</code></td>
+<td>HyRec2020, RecfastCLASS, heating, BBN, Halofit, HMcode and distortions data.</td>
+</tr>
+<tr class="even">
+<td><code>mgpt/</code></td>
+<td>Growth, MGPT/fkPT loops, Symmetron kernels and CLPT/GSM integration.</td>
+</tr>
+<tr class="odd">
+<td><code>python/classy.pyx</code>, <code>python/cclassy.pxd</code></td>
+<td>Python extension and C declarations; both must match the current engine.</td>
+</tr>
+<tr class="even">
+<td><code>setup.py</code>, <code>pyproject.toml</code>, <code>MANIFEST.in</code></td>
+<td>Native build hook, Python dependencies, source manifest and runtime-table packaging.</td>
+</tr>
+<tr class="odd">
+<td><code>test/fixtures/</code></td>
+<td>Independent reference spectra, Symmetron kernels and fkPT2 configuration-space values.</td>
+</tr>
+</tbody>
+</table>
+<p>The old structures <code>thermo</code>, <code>perturbs</code>, <code>transfers</code>, <code>spectra</code>, and <code>nonlinear</code> were replaced by <code>thermodynamics</code>, <code>perturbations</code>, <code>transfer</code>, <code>harmonic</code>, and <code>fourier</code>, with matter power moved out of the old spectra module. Native API clients must use the current headers rather than link against an old <code>libclass.a</code>. The package's input entry points carry an additional <code>struct mgpt *</code> argument; consult <code>include/input.h</code>, <code>main/class.c</code>, and the C++ example for exact signatures.</p>
+<h3 id="computation-levels-and-object-lifetime">Computation levels and object lifetime</h3>
+<p>The Python dependency sequence is:</p>
+<pre class="text"><code>input -&gt; background -&gt; thermodynamics -&gt; perturbations -&gt; primordial
+      -&gt; fourier -&gt; mgpt -&gt; transfer -&gt; harmonic -&gt; lensing -&gt; distortions</code></pre>
+<p><code>compute(["fourier"])</code> requests native matter spectra without running the later MGPT stage. <code>compute(["mgpt"])</code> includes its prerequisites. <code>compute(["spectra"])</code> maps to the harmonic stage and includes MGPT if enabled. Calling <code>compute()</code> requests the complete sequence. Standard accessors can initialize the module they need. MGPT accessors require MGPT to be enabled.</p>
+<p>A <code>Class</code> object owns its native allocations. Use <code>try/finally</code> with <code>struct_cleanup()</code> in scripts and parameter loops. <code>set()</code> changes the parameter dictionary; a subsequent computation rebuilds the necessary state. <code>empty()</code> clears parameters. CLPT/GSM arrays returned by the wrapper are copies, so they remain valid after cleanup. A table disabled by its input switches returns <code>None</code>, not an allocated zero array.</p>
+<h2 id="parameter-and-unit-reference">Parameter and unit reference</h2>
+<h3 id="epoch-grids-and-normalization">Epoch, grids and normalization</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>output</code></td>
+<td>Include <code>mPk</code> for the internal linear matter input.</td>
+</tr>
+<tr class="even">
+<td><code>non_linear_mgpt</code></td>
+<td><code>mgpt</code> enables the extension; <code>none</code> selects native hi_class. An unspecified switch follows the legacy <code>mPk</code> default.</td>
+</tr>
+<tr class="odd">
+<td><code>non_linear_mgpt_type</code></td>
+<td>One of <code>fkPT</code>, <code>MGPT</code>, <code>GSM</code>. Addons and legacy postprocessing have separate switches.</td>
+</tr>
+<tr class="even">
+<td><code>z_pk</code></td>
+<td>Native hi_class output redshifts. The first is the default MGPT epoch.</td>
+</tr>
+<tr class="odd">
+<td><code>zout</code></td>
+<td>One finite nonnegative MGPT redshift. An explicit value extends native linear coverage if needed.</td>
+</tr>
+<tr class="even">
+<td><code>P_k_max_h/Mpc</code></td>
+<td>Maximum native linear wavenumber in h/Mpc; set adequate coverage for your application.</td>
+</tr>
+<tr class="odd">
+<td><code>kmin</code>, <code>kmax</code>, <code>Nk</code></td>
+<td>fkPT output grid. Defaults: 0.001, 0.5 h/Mpc, and 120 points.</td>
+</tr>
+<tr class="even">
+<td><code>karray</code></td>
+<td>Optional finite, positive, strictly increasing custom output wavenumbers in h/Mpc. Sets the number of points.</td>
+</tr>
+<tr class="odd">
+<td><code>has_k_logspaced</code></td>
+<td>Set <code>yes</code> to request logarithmic rather than the default linear output grid.</td>
+</tr>
+<tr class="even">
+<td><code>fnamePS</code>, <code>rescalePS</code></td>
+<td>External GR input spectrum and its input epoch convention.</td>
+</tr>
+</tbody>
+</table>
+<p>Multipole interpolation accepts both computed endpoints and rejects values outside the grid or nonfinite queries. A one-point table supports its single node; a two-point table interpolates linearly. The repaired implementation uses zero-based arrays throughout the spline handoff.</p>
+<p>Let <code>D_MG(k,z)</code> and <code>D_GR(z)</code> use the growing-mode normalization implemented by the host growth solver. The conversion applied to a GR input is:</p>
+<pre class="text"><code>P_MG(k,zout) = [D_MG(k,zout) / D_GR(z_input)]^2 * P_GR(k,z_input)</code></pre>
+<p>For internal hi_class power, <code>z_input=zout</code>. For an external file, <code>z_input=0</code> when <code>rescalePS=1</code>, and <code>z_input=zout</code> when <code>rescalePS=0</code>. Supplying an already MG-enhanced spectrum as if it were the external GR input would apply the growth conversion again. A filename without a slash follows the legacy <code>Input/</code> lookup; a path containing a slash is used directly.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Quantity or accessor</th>
+<th>Wavenumber/separation</th>
+<th>Returned power or moment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pk_lin(k,z)</code>, <code>pk_mgpt(k,z)</code>, <code>psl_mgpt(k,z)</code></td>
+<td>k in 1/Mpc</td>
+<td>P in Mpc^3; MGPT accessors return linear MG matter power.</td>
+</tr>
+<tr class="even">
+<td><code>pslnw_mgpt(k,z)</code></td>
+<td>k in 1/Mpc</td>
+<td>Linear no-wiggle power in Mpc^3.</td>
+</tr>
+<tr class="odd">
+<td><code>mgpt_fkpt_rsd_functions(k)</code></td>
+<td>k in h/Mpc</td>
+<td><code>[k,P0,P2,P4]</code>, powers in (Mpc/h)^3.</td>
+</tr>
+<tr class="even">
+<td>External <code>fnamePS</code> columns</td>
+<td>k in h/Mpc</td>
+<td>GR input P in (Mpc/h)^3.</td>
+</tr>
+<tr class="odd">
+<td><code>clpt</code>: <code>r</code>, <code>xi_tracer</code></td>
+<td>r in Mpc/h</td>
+<td>Tracer correlation is dimensionless.</td>
+</tr>
+<tr class="even">
+<td><code>clpt_velocity</code>: <code>v12</code></td>
+<td>r in Mpc/h</td>
+<td>Mean pairwise displacement velocity <code>v_pec/(a H)</code> in Mpc/h.</td>
+</tr>
+<tr class="odd">
+<td><code>clpt_velocity</code>: <code>sigma_parallel2</code>, <code>sigma_perp2</code></td>
+<td>r in Mpc/h</td>
+<td>Central variances in (Mpc/h)^2; transverse means one component.</td>
+</tr>
+<tr class="even">
+<td><code>gsm</code>: <code>s,xi0,xi2,xi4</code></td>
+<td>s in Mpc/h</td>
+<td>Dimensionless redshift-space correlation multipoles.</td>
+</tr>
+</tbody>
+</table>
+<p>Convert physical power to h units using <code>k_physical=h*k_h</code> and <code>P_h=h**3*P_physical</code>. Do not apply this conversion again to the fkPT accessor. Use <code>mgpt_column_names()</code> instead of hard-coded column numbers for table bases. The q-function basis contains different dimensions; retain its documented column definitions rather than assigning a single power-spectrum unit.</p>
+<h3 id="model-and-tracer-choices">Model and tracer choices</h3>
+<p><code>mgModel=HS</code> selects Hu-Sawicki growth and kernels in MGPT. <code>fR0</code> denotes the field magnitude; its logarithmic alternative is <code>logfR0</code>. The default <code>has_logfR0=yes</code> accepts either representation separately, with <code>nHS=1</code>. Selecting a native hi_class <code>gravity_model</code> does not select this MGPT branch.</p>
+<p><code>mgModel=DGP</code> uses the DGP branch with <code>epsDGP</code> and <code>rcDGP</code>; the latter is the host model's dimensionless crossover parameter. The source default is <code>epsDGP=-1</code>, <code>rcDGP=1</code>. USER is a source-level extension point, not a generally specified gravity theory. Document and validate any USER kernels you implement.</p>
+<p>For the Fourier tracer model, <code>b1</code>, <code>b2</code>, <code>bs2</code>, <code>b3nl</code>, <code>alpha0</code>, <code>alpha2</code>, <code>alpha4</code>, <code>ctilde</code>, and shot-noise parameters control its basis. The default <code>Coevolution=yes</code> derives the nonlocal biases from <code>b1</code>; disable it explicitly when providing independent nonlocal coefficients. Compare models using the same bias and EFT settings unless their variation is part of the analysis.</p>
+<p>Configuration-space <code>clpt_b1</code>, <code>clpt_b2</code>, <code>clpt_bs2</code>, and <code>clpt_b01</code> are Lagrangian biases and are separate from Fourier <code>b1</code> and <code>b2</code>. For example, <code>clpt_b1=0.65</code> corresponds to the linear Eulerian density bias <code>1+clpt_b1=1.65</code> in the usual mapping. It does not set Fourier <code>b1</code> automatically.</p>
+<h3 id="symmetron-and-clptgsm">Symmetron and CLPT/GSM</h3>
+<p>The Symmetron implementation assumes a canonical quartic potential, quadratic conformal coupling, a field tracking its minimum, <code>Abar=1</code>, and flat LCDM expansion. In the implemented mass convention, <code>m(a)=m0*sqrt(1-(a_ssb/a)^3)</code> after symmetry breaking. Thus <code>m0</code> is the asymptotic mass parameter, rather than the finite-a mass evaluated today. Both signs of <code>beta0</code> give the same force. <code>beta0=0</code> recovers the GR limit.</p>
+<p>Use <code>0&lt;a_ssb&lt;=1</code> and an initial <code>tauini=ln(a)</code> before symmetry breaking for nonzero coupling. The default is <code>tauini=-4</code>; integrations split at the transition. <code>SymmetronFull</code> evolves full second- and third-order Eulerian kernels for Fourier calculations and the corresponding nonlinear longitudinal displacements for CLPT/GSM. <code>screening</code> changes nonlinear scalar vertices, not the linear force. Legacy MGPT postprocessing is unavailable for these models; the separate <code>clpt</code>/<code>gsm</code> addons are supported.</p>
+<p><code>gsm=true</code> also enables CLPT. The properties <code>clpt</code>, <code>qfunctions</code>, <code>clpt_velocity</code>, and <code>gsm</code> are shared across the supported LCDM, HS, DGP, Symmetron and SymmetronFull selections. <code>sigma2eft</code> aliases <code>s2eft</code>; specify only one. Density, velocity and central-variance counterterms are separate and have (Mpc/h)^2 units. Nonpositive pair densities or variances raise an error naming the radius; inspect your tracer/EFT settings, grid and physical regime.</p>
+<p>The CLPT/GSM adapter derives from fkPT2 revision <code>09968adb06c31ad3509ca07d356d4df4826bc3f3</code>. Its license and reference conventions are retained in <code>mgpt/clpt/</code>. Configuration-space kernels run serially because the host displacement solver mutates run state. Refine the numerical settings and compare curves before using them in parameter inference.</p>
+<h2 id="additional-executable-examples">Additional executable examples</h2>
+<h3 id="native-hi_class-without-mgpt">Native hi_class without MGPT</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> classy <span class="im">import</span> Class</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>native <span class="op">=</span> Class()</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>native.<span class="bu">set</span>({<span class="st">&quot;output&quot;</span>: <span class="st">&quot;mPk&quot;</span>, <span class="st">&quot;z_pk&quot;</span>: <span class="st">&quot;0,0.5,1&quot;</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;P_k_max_h/Mpc&quot;</span>: <span class="dv">2</span>, <span class="st">&quot;non_linear_mgpt&quot;</span>: <span class="st">&quot;none&quot;</span>})</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    native.compute([<span class="st">&quot;fourier&quot;</span>])</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> [native.pk_lin(<span class="fl">0.1</span>, z) <span class="cf">for</span> z <span class="kw">in</span> (<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>)]</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(values)  <span class="co"># Mpc^3 at k=0.1/Mpc</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    native.struct_cleanup()</span></code></pre></div>
+<h3 id="redshift-evolution-with-matched-cosmology">Redshift evolution with matched cosmology</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> classy <span class="im">import</span> Class</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>common <span class="op">=</span> {<span class="st">&quot;h&quot;</span>: <span class="fl">0.67</span>, <span class="st">&quot;omega_b&quot;</span>: <span class="fl">0.02237</span>, <span class="st">&quot;omega_cdm&quot;</span>: <span class="fl">0.12</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;A_s&quot;</span>: <span class="fl">2.1e-9</span>, <span class="st">&quot;n_s&quot;</span>: <span class="fl">0.965</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;output&quot;</span>: <span class="st">&quot;mPk&quot;</span>, <span class="st">&quot;P_k_max_h/Mpc&quot;</span>: <span class="dv">2</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;non_linear_mgpt&quot;</span>: <span class="st">&quot;mgpt&quot;</span>, <span class="st">&quot;non_linear_mgpt_type&quot;</span>: <span class="st">&quot;fkPT&quot;</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;kmin&quot;</span>: <span class="fl">0.005</span>, <span class="st">&quot;kmax&quot;</span>: <span class="fl">0.2</span>, <span class="st">&quot;Nk&quot;</span>: <span class="dv">20</span>}</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> {<span class="st">&quot;LCDM&quot;</span>: {<span class="st">&quot;mgModel&quot;</span>: <span class="st">&quot;LCDM&quot;</span>},</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;F5&quot;</span>: {<span class="st">&quot;mgModel&quot;</span>: <span class="st">&quot;HS&quot;</span>, <span class="st">&quot;logfR0&quot;</span>: <span class="op">-</span><span class="dv">5</span>},</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;F6&quot;</span>: {<span class="st">&quot;mgModel&quot;</span>: <span class="st">&quot;HS&quot;</span>, <span class="st">&quot;logfR0&quot;</span>: <span class="op">-</span><span class="dv">6</span>}}</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> {}</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> z <span class="kw">in</span> (<span class="fl">0.0</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span>):</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label, model <span class="kw">in</span> models.items():</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> Class()</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>            c.<span class="bu">set</span>({<span class="op">**</span>common, <span class="op">**</span>model, <span class="st">&quot;z_pk&quot;</span>: z, <span class="st">&quot;zout&quot;</span>: z})</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>            c.compute([<span class="st">&quot;mgpt&quot;</span>])</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>            power[z, label] <span class="op">=</span> c.pk_mgpt(<span class="fl">0.1</span><span class="op">*</span>c.h(), z)<span class="op">*</span>c.h()<span class="op">**</span><span class="dv">3</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">finally</span>:</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>            c.struct_cleanup()</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(z, power[z, <span class="st">&quot;F5&quot;</span>]<span class="op">/</span>power[z, <span class="st">&quot;LCDM&quot;</span>],</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>          power[z, <span class="st">&quot;F6&quot;</span>]<span class="op">/</span>power[z, <span class="st">&quot;LCDM&quot;</span>])</span></code></pre></div>
+<p>For multipoles, divide each model by LCDM at the same redshift and wavenumber. Mask denominators near zero, particularly for quadrupoles and hexadecapoles; a pole in a ratio at a zero crossing is not evidence for a physical divergence. The supplied notebooks implement this treatment and separate linear matter power from biased tracer multipoles.</p>
+<h3 id="configuration-space-tables">Configuration-space tables</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> classy <span class="im">import</span> Class</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> Class()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>c.<span class="bu">set</span>({<span class="st">&quot;output&quot;</span>: <span class="st">&quot;mPk&quot;</span>, <span class="st">&quot;z_pk&quot;</span>: <span class="fl">0.5</span>, <span class="st">&quot;zout&quot;</span>: <span class="fl">0.5</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;mgModel&quot;</span>: <span class="st">&quot;LCDM&quot;</span>, <span class="st">&quot;non_linear_mgpt_type&quot;</span>: <span class="st">&quot;GSM&quot;</span>, <span class="st">&quot;gsm&quot;</span>: <span class="va">True</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;rmin&quot;</span>: <span class="dv">45</span>, <span class="st">&quot;rmax&quot;</span>: <span class="dv">115</span>, <span class="st">&quot;Nr&quot;</span>: <span class="dv">71</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;smin&quot;</span>: <span class="dv">45</span>, <span class="st">&quot;smax&quot;</span>: <span class="dv">115</span>, <span class="st">&quot;Ns&quot;</span>: <span class="dv">71</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;clpt_b1&quot;</span>: <span class="fl">0.65</span>, <span class="st">&quot;clpt_b2&quot;</span>: <span class="op">-</span><span class="fl">0.35</span>, <span class="st">&quot;clpt_bs2&quot;</span>: <span class="op">-</span><span class="fl">0.2</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;c1eft&quot;</span>: <span class="fl">4.0</span>, <span class="st">&quot;c2eft&quot;</span>: <span class="fl">2.5</span>, <span class="st">&quot;s2eft&quot;</span>: <span class="fl">3.0</span>})</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> c.mgpt_column_names(<span class="st">&quot;clpt&quot;</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    tracer_xi <span class="op">=</span> c.clpt[:, names.index(<span class="st">&quot;xi_tracer&quot;</span>)]</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    r, xi, v12, parallel, perpendicular <span class="op">=</span> c.clpt_velocity.T</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    s, xi0, xi2, xi4 <span class="op">=</span> c.gsm.T</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    c.struct_cleanup()</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Returned arrays remain usable here.</span></span></code></pre></div>
+<h2 id="accuracy-diagnostics-and-troubleshooting">Accuracy, diagnostics and troubleshooting</h2>
+<p>The integrations expose <code>nquadSteps</code>, <code>ngausslegpoints</code>, <code>epsSolver</code>, <code>maxnsteps</code>, <code>clpt_Nk</code>, <code>clpt_kmin</code>, <code>clpt_kmax</code>, <code>clpt_pmax</code>, <code>NqperLogDecade</code>, <code>Nk_qFunctionsQuad</code>, <code>gsm_width</code>, <code>gsm_sizeyT</code>, and <code>gsm_NGL</code>. <code>Nk</code> mainly controls Fourier output sampling; increasing it alone does not establish loop-integral convergence. For SymmetronFull, also tighten the ODE tolerance and check the transition and squeezed configurations. Configuration space depends on Fourier integration limits and oscillatory transforms as well as output separation spacing.</p>
+<p>The neutrino correction in MGPT remains an approximate prescription. Arithmetic and finiteness regression tests do not establish simulation-level accuracy for massive-neutrino cosmologies. Native hi_class backgrounds beyond flat matter-plus-Lambda require the native-only switch described above.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Check or action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Another CLASS version imports</td>
+<td>Print <code>sys.executable</code> and <code>classy.__file__</code>; activate the intended environment, reinstall editable, and restart the process.</td>
+</tr>
+<tr class="even">
+<td>Notebook cannot import <code>classy</code></td>
+<td>Install/register <code>ipykernel</code> in the environment containing this extension, and select that kernel. A path change cannot reload an already imported extension.</td>
+</tr>
+<tr class="odd">
+<td>Missing C++ symbols or unsupported OpenMP flag</td>
+<td>Use matching C/C++ compilers and rebuild; the default pthread backend works without <code>-fopenmp</code>.</td>
+</tr>
+<tr class="even">
+<td>MGPT reports a different tabulated epoch</td>
+<td>Set <code>zout</code> to the requested redshift and recompute.</td>
+</tr>
+<tr class="odd">
+<td>Power differs by factors of h</td>
+<td>Apply the unit table; fkPT already uses native h units.</td>
+</tr>
+<tr class="even">
+<td>Unexpected power amplitude</td>
+<td>Check fixed <code>A_s</code>, input GR/MG content, external <code>rescalePS</code>, epoch, and shared cosmology before changing normalization.</td>
+</tr>
+<tr class="odd">
+<td>Missing BBN/HyRec tables</td>
+<td>Reinstall the package so <code>_classy_data</code> is populated. <code>base_path</code> follows native hi_class path-prefix conventions; consult <code>explanatory.ini</code> before overriding it.</td>
+</tr>
+<tr class="even">
+<td>An input parameter was not read</td>
+<td>Check current native spellings and model relevance; inspect the exception and CLI unused-parameter output.</td>
+</tr>
+<tr class="odd">
+<td>Scalar-gravity background rejected by MGPT</td>
+<td>Use <code>non_linear_mgpt=none</code> for the native hi_class calculation.</td>
+</tr>
+<tr class="even">
+<td>NaN, integration failure, or nonpositive GSM moments</td>
+<td>Read the failing module/radius; inspect physical parameters, initial epoch and numerical convergence. The error must not be hidden by fast-math compilation.</td>
+</tr>
+</tbody>
+</table>
+<p>Run validation from the repository root with the intended interpreter. Test fixtures are versioned inputs, not values recomputed by the implementation under test. The 53-test migration record comprises 13 native MGPT, 6 Symmetron, 7 CLPT/GSM, 11 Python MGPT, 6 migration and 10 Weyl-output cases. Packaging tests build a source archive, build/install a wheel from it, delete the build source, and verify runtime tables and both Python suites from another working directory. The sanitizer target stages its own native build and leaves the normal build products intact. These checks cover the documented integration, not every possible cosmological parameter combination.</p>
+<h2 id="maintaining-and-redistributing-this-package">Maintaining and redistributing this package</h2>
+<p><code>README.md</code> is the canonical quickstart. <code>doc/input/manual_extensions.md</code> contains the additional manual chapters. <code>doc/build_manual.py</code> generates <code>README.rst</code>, this Markdown guide, HTML and PDF. Follow <code>doc/README</code> to rebuild and check the outputs. Optional Doxygen API output uses the current headers and is separate from the user manual; old 2.7 generated pages are not current API documentation.</p>
+<p>Keep the upstream notices, the supplied-archive checksum, and <code>references/hiclass_mgpt.bib</code> with the source. The public source selection includes build inputs, runtime data, gravity presets, tests, the three comparison notebooks, and these manuals. It excludes compiled binaries, workstation configuration, credentials, downloaded papers, original/backup files, and unused dependency copies. Rebuild the extension locally for the target Python and platform.</p>
+<p>Report integration issues in the hiclass_mgpt tracker. Cite hi_class and CLASS for their respective solvers, fkPT for the perturbation-theory pipeline, and model-specific literature as appropriate. Additional Symmetron and LPT references are linked from <code>mgpt/clpt/README.md</code>.</p>
+</body>
+</html>

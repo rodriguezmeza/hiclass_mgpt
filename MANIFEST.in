@@ -1,0 +1,32 @@
+include Makefile pyproject.toml setup.py README.md README.rst
+include references/hiclass_mgpt.bib
+include *.ini *.pre
+recursive-include gravity_models *.ini
+recursive-include cpp *.cc *.hh README Makefile
+exclude Makefile.local
+include python/setup.py python/README python/classy.pyx python/cclassy.pxd
+include python/_classy_data/__init__.py
+recursive-include test *.py *.c *.json
+recursive-include include *.h
+recursive-include source *.c
+recursive-include tools *.c
+recursive-include main *.c
+include mgpt/Makefile_mgpt mgpt/*.c mgpt/*.h
+recursive-include mgpt/models *.c *.h
+recursive-include mgpt/general_libs *.c *.h
+recursive-include mgpt/fkPT *.c *.h
+recursive-include mgpt/GSM *.c *.h
+recursive-include mgpt/clpt *.c *.h *.md LICENSE.fkpt2
+recursive-include mgpt/fftlog *.h
+recursive-include mgpt/gsl/gamma *.c *.h
+recursive-include gravity_smg *.c *.h
+recursive-include external *.c *.h *.dat *.txt
+include UPSTREAM_VERSION.json
+global-exclude *.o *.a *.so *.pyc .DS_Store
+global-exclude *_original* *_bak*
+
+include doc/README doc/build_manual.py doc/check_docs.py doc/manual.css doc/requirements-docs.txt
+include doc/input/manual_extensions.md
+include doc/manual/USER_GUIDE.md doc/manual/CLASS_MANUAL.pdf doc/manual/html/index.html
+
+include mgpt/gsl/gamma/COPYING.GPLv3

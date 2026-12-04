@@ -1,0 +1,8 @@
+{
+  "project": "hi_class_public",
+  "hi_class_version": "3.4.0.1",
+  "class_version": "3.4.0",
+  "integration": "MGPT/fkPT/CLPT/GSM; Python import remains classy",
+  "archive_sha256": "c514f844390fa847e67e2ca2c9dcc4dd7d463c2f71356c060f7e42afbe187f6f",
+  "archive": "hi_class_public_2026-12-04.tar.gz"
+}

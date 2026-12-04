@@ -1,0 +1,73 @@
+Python interface: classy / hi_class 3.4.0.1
+=========================================
+
+From the repository root, in the Python environment you intend to use:
+
+    python -m pip install --editable .
+
+From this python/ directory, use '..' instead of '.' in pip commands.
+Requirements are Python >=3.9, GNU Make, C and C++11 compilers. The isolated
+build installs setuptools, wheel, Cython and NumPy. Runtime dependencies are
+NumPy and SciPy. On macOS, Apple Clang works with the default pthread backend:
+
+    CC=clang CXX=clang++ python -m pip install --editable .
+
+Optional OpenMP uses matching compilers and flags, for example:
+
+    CC=gcc-15 CXX=g++-15 CLASS_OMP_FLAGS=-fopenmp python -m pip install .
+
+For offline builds, preinstall setuptools>=64, wheel, Cython>=3, numpy>=1.23
+and scipy>=1.8, then add --no-build-isolation --no-deps. Native build flags can
+also be passed through CLASS_MAKE_ARGS, for example CLASS_MAKE_ARGS=-j4.
+
+Imports and rebuilding
+---------------------
+    python -c 'import sys,classy; print(sys.executable); print(classy.__version__); print(classy.__file__)'
+    make check-classy PYTHON=python
+
+Imports remain 'from classy import Class'. HiClass is an alias. The version
+is 3.4.0.1. An editable extension resolves inside this checkout's python/.
+Use a dedicated environment because the distribution name overlaps CLASS.
+After source/header changes, run 'make rebuild-classy PYTHON=python' from
+the repository root and restart Python/Jupyter. sys.path changes do not
+reload an extension already imported in a running process.
+
+The Makefile targets classy, install-classy and wheel-classy respectively
+perform editable installation, normal installation and wheel creation.
+Wheels ship BBN, HyRec and other runtime resources under _classy_data.
+base_path uses native hi_class path-prefix conventions. Public pars retains
+user input rather than exposing the injected bundled-resource default.
+
+Notebooks
+---------
+Install jupyterlab, ipykernel and matplotlib in the same environment. Start
+'python -m jupyterlab' from the repository root and select that environment's
+kernel. The comparison notebooks print and verify the local extension path.
+To register an environment explicitly:
+
+    python -m ipykernel install --user --name hiclass-mgpt --display-name 'hi_class MGPT'
+
+API conventions
+---------------
+compute(['mgpt']) initializes Fourier power before running MGPT. Native-only
+calculations set non_linear_mgpt='none'; compute(['fourier']) requests native
+matter spectra. Legacy spectra/nonlinear level names map to harmonic/fourier.
+
+pk_mgpt, psl_mgpt and pslnw_mgpt take k in 1/Mpc and return linear power in
+Mpc^3 at the epoch selected by zout. The default epoch is the first z_pk.
+Queries at another epoch raise an exception. mgpt_fkpt_rsd_functions takes k
+in h/Mpc and returns [k,P0,P2,P4] with power in (Mpc/h)^3. pk_lin returns native
+linear power; pk follows the native nonlinear setting.
+
+clpt, qfunctions, clpt_velocity and gsm return independent NumPy copies, or
+None if disabled. Use mgpt_column_names(name) for columns and always call
+struct_cleanup(), preferably in a finally block. Native Horndeski models and
+the separate MGPT model selection are described in the main manual.
+
+Validation and details
+----------------------
+    make test-classy test-hiclass-migration PYTHON=python
+    make test-classy-packaging PYTHON=python CLASS_PIP_FLAGS=--no-build-isolation
+
+See ../README.md, ../doc/manual/USER_GUIDE.md and ../mgpt/clpt/README.md.
+Do not run setup.py install directly; pip drives the native build hook.

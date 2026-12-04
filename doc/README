@@ -1,0 +1,50 @@
+hiclass_mgpt documentation (hi_class 3.4.0.1)
+============================================
+
+Read the manual in one of these forms:
+
+    doc/manual/USER_GUIDE.md
+    doc/manual/html/index.html
+    doc/manual/CLASS_MANUAL.pdf
+
+The current user manual replaces the old CLASS 2.7 manual at the PDF/index
+paths. Historical generated HTML pages in an older working checkout are not
+current API documentation and are excluded from the public publication.
+
+Sources and reproducible build
+------------------------------
+README.md is the canonical quickstart. Additional manual chapters live in
+input/manual_extensions.md. Edit these sources, not README.rst or generated
+manual files. From the repository root, install Pandoc (a system executable)
+and the Python documentation dependencies, then run:
+
+    python -m pip install -r doc/requirements-docs.txt
+    python doc/build_manual.py
+    python doc/check_docs.py
+
+The builder writes README.rst, USER_GUIDE.md, HTML with embedded CSS, and a
+PDF with embedded fonts, linked contents and page numbers. Arial/Courier New
+on macOS or DejaVu on Linux are used when available; otherwise standard PDF
+fonts are used. The document date records this migration, 2026-12-04.
+
+To render pages for visual inspection with Poppler:
+
+    mkdir -p /tmp/hiclass-manual-preview
+    pdftoppm -scale-to 1400 -png doc/manual/CLASS_MANUAL.pdf \
+        /tmp/hiclass-manual-preview/page
+
+Optional source API documentation
+---------------------------------
+Install Doxygen, then run from the repository root:
+
+    doxygen doc/input/doxyconf
+
+The current configuration reads source/, include/, tools/, gravity_smg/ and
+active MGPT sources and writes doc/manual/api/. It does not replace the user
+manual or require hand editing refman.tex. API HTML is generated locally and
+is excluded from public snapshots by default.
+
+The old make1.sh/make2.sh entry points delegate to the current documentation
+builder. The physics/input references remain explanatory.ini, hi_class.ini,
+the CLPT/GSM guide and the cited papers. No downloaded paper PDFs are needed
+to build or use the package.

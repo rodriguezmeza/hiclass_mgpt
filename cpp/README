@@ -1,0 +1,24 @@
+C++ ClassEngine with hi_class 3.4.0.1
+====================================
+
+This example uses the same native library as classy and the CLI. From the
+repository root, using matching installed C and C++ compilers, for example:
+
+    make libclass.a CC=clang CXX=clang++
+    make -C cpp CXX=clang++
+    OMP_NUM_THREADS=1 ./cpp/testKlass
+
+On a GCC installation, choose the matching names instead, e.g. gcc-15 and
+g++-15. If optional OpenMP is enabled in the native library, pass its matching
+link flag to the C++ example as well. The default uses C++11 and pthreads.
+
+The wrapper now uses thermodynamics, perturbations, transfer, harmonic,
+fourier and distortions structures and the package's MGPT-aware input API.
+It links libclass.a, including the output module, rather than manually
+listing old spectra/nonlinear objects. Dependency files track header changes.
+Rebuild the native library and example after changing the headers.
+
+ClassParams supplies the native input dictionary. To run native hi_class
+scalar-gravity models with matter power, set non_linear_mgpt='none'; MGPT's
+flat matter-plus-Lambda kernel restriction also applies through this interface.
+The Python/user manual covers model selection, epochs, units and validation.

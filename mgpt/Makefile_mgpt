@@ -1,0 +1,37 @@
+#Makefile for mgpt included in CLASS.
+#Mario A. Rodriguez-Meza, 30.04.2022
+#
+
+# MGPT::
+MGPT = mgpt
+MGPTGENERALLIBS = mgpt/general_libs
+MGPTGSL = mgpt/gsl
+
+# update flags for including HyRec
+ifneq ($(MGPT),)
+vpath %.c $(MGPT) $(MGPT)/models $(MGPT)/fkPT $(MGPT)/GSM $(MGPT)/fftlog $(MGPT)/gsl/gamma $(MGPT)/clpt
+#CCFLAG += -DMGPT
+#LDFLAGS += -DMGPT
+INCLUDES += -I../$(MGPT) -I../$(MGPT)/models -I../$(MGPT)/fkPT  -I../$(MGPT)/GSM -I../$(MGPTGSL)/gamma -I../$(MGPT)/clpt
+#-I../$(MGPT)/fftlog 
+EXTERNAL += mgpt_clpt.o clpt.o clpt_kernels.o clpt_velocity.o gsm.o
+EXTERNAL += mgpt_diffeqs.o mgpt_io.o mgpt_postprocess.o mgpt_quads.o mgpt.o models.o startrun.o \
+	symmetron.o \
+	mgpt_qfunctions_gsm.o mgpt_clpt_gsm.o mgpt_rsd_gsm.o \
+	mgpt_rsd_fkPT.o
+# Experimental FFTLog sources are incomplete and not used by the active solver.
+HEADERFILES += $(wildcard ./$(MGPT)/*.h)
+HEADERFILES += $(wildcard ./$(MGPT)/GSM/*.h)
+HEADERFILES += $(wildcard ./$(MGPT)/fkPT/*.h)
+
+vpath %.c $(MGPTGENERALLIBS)
+INCLUDES += -I../$(MGPTGENERALLIBS)
+#EXTERNAL += clib.o diffeqs.o getparam.o inout.o mathfns.o mathutil.o numrec.o quads.o
+EXTERNAL += clib.o diffeqs.o mathfns.o mathutil.o numrec.o quads.o fft.o inout.o
+HEADERFILES += $(wildcard ./$(MGPTGENERALLIBS)/*.h)
+EXTERNAL += gamma.o  \
+	error.o trig.o log.o ldfrexp.o infnan.o \
+	fdiv.o exp.o psi.o math.o zeta.o elementary.o coerce.o stream.o
+#	nrutil_nransi.o
+HEADERFILES += $(wildcard ./$(MGPTGSL)/gamma/*.h)
+endif
